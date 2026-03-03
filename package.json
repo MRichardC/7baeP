@@ -1,0 +1,9 @@
+{
+  "name": "teste",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "cd discord-reports && npm start",
+    "dev": "cd discord-reports && npm run dev"
+  }
+}

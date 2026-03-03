@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Reports - Relatórios de Prisões</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main class="main" id="main-content">
+      <div id="pagina-inicial" class="pagina-inicial">
+        <div class="pagina-inicial-content">
+          <h1 class="pagina-inicial-title">Login</h1>
+          <div class="pagina-inicial-actions">
+            <button id="btn-login-discord-inicial" class="btn-login-discord" type="button">
+              <i class="fab fa-discord"></i> Entrar com Discord
+            </button>
+          </div>
+          <p class="pagina-inicial-hint">Faça login usando sua conta do Discord</p>
+        </div>
+      </div>
+
+      <div id="modal-login" class="modal modal-login hidden" aria-modal="true" role="dialog" aria-labelledby="modalTitle" onclick="fecharModal('modal-login')">
+        <div class="modal-content modal-login-content" onclick="event.stopPropagation()">
+          <h2 id="modalTitle" class="modal-login-title">Login</h2>
+          <div class="modal-login-actions">
+            <button id="btn-login-discord" class="btn-login-discord" type="button">
+              <i class="fab fa-discord"></i> Entrar com Discord
+            </button>
+          </div>
+          <p class="modal-login-hint">Faça login usando sua conta do Discord</p>
+        </div>
+      </div>
+
+      <div id="modal-cadastro" class="modal modal-cadastro hidden" aria-modal="true" role="dialog" aria-labelledby="modalCadastroTitle" onclick="fecharModal('modal-cadastro')">
+        <div class="modal-content modal-cadastro-content" onclick="event.stopPropagation()">
+          <h2 id="modalCadastroTitle" class="modal-cadastro-title">Complete seu cadastro</h2>
+          <p class="modal-cadastro-subtitle">Preencha suas informações. O cadastro ficará pendente até aprovação do administrador.</p>
+          <div id="cadastro-exoneracao-block" class="cadastro-exoneracao-block hidden"></div>
+          <form id="form-cadastro" class="form-cadastro">
+            <div class="form-group">
+              <label for="cadastro-nome">NOME</label>
+              <input type="text" id="cadastro-nome" name="nome" required placeholder="Seu nome completo">
+            </div>
+            <div class="form-group">
+              <label for="cadastro-matricula">MATRÍCULA</label>
+              <input type="text" id="cadastro-matricula" name="matricula" required placeholder="Sua matrícula">
+            </div>
+            <div class="form-group">
+              <label for="cadastro-unidade">UNIDADE</label>
+              <input type="text" id="cadastro-unidade" name="unidade" required placeholder="Sua unidade">
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-enviar-cadastro">Enviar cadastro</button>
+          </form>
+        </div>
+      </div>
+
+      <section id="dashboard" class="dashboard hidden">
+        <aside id="sidebar-main" class="sidebar">
+          <nav class="sidebar-nav">
+            <a href="#" class="sidebar-item active" data-section="inicial">
+              <i class="fas fa-home"></i>
+              <span>Início</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+            <a href="#" class="sidebar-item" data-section="regulamento">
+              <i class="fas fa-book"></i>
+              <span>Regulamento interno</span>
+            </a>
+            <div class="sidebar-group" id="sidebar-group-penal" data-toggle="penal">
+              <a href="#" class="sidebar-item sidebar-item-parent" data-toggle="penal" aria-expanded="false">
+                <i class="fas fa-gavel"></i>
+                <span>Penal</span>
+                <i class="fas fa-chevron-down sidebar-arrow"></i>
+              </a>
+              <div class="sidebar-sub" aria-hidden="true">
+                <a href="#" class="sidebar-sub-item" data-section="relatorios">
+                  <i class="fas fa-file-alt"></i>
+                  <span>B.O</span>
+                </a>
+                <a href="#" class="sidebar-sub-item" data-section="apreensoes">
+                  <i class="fas fa-box-open"></i>
+                  <span>Apreensões</span>
+                </a>
+              </div>
+            </div>
+            <div class="sidebar-group" id="sidebar-group-registros" data-toggle="registros">
+              <a href="#" class="sidebar-item sidebar-item-parent" data-toggle="registros" aria-expanded="false">
+                <i class="fas fa-folder-open"></i>
+                <span>Registros</span>
+                <i class="fas fa-chevron-down sidebar-arrow"></i>
+              </a>
+              <div class="sidebar-sub" aria-hidden="true">
+                <a href="#" class="sidebar-sub-item" data-section="registros-bo">
+                  <i class="fas fa-file-alt"></i>
+                  <span>Registros B.O</span>
+                </a>
+                <a href="#" class="sidebar-sub-item" data-section="registros-apreensao">
+                  <i class="fas fa-box-open"></i>
+                  <span>Registros Apreensão</span>
+                </a>
+              </div>
+            </div>
+            <div class="sidebar-group" id="sidebar-group-cursos" data-toggle="cursos">
+              <a href="#" class="sidebar-item sidebar-item-parent" data-toggle="cursos" aria-expanded="false">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Cursos</span>
+                <i class="fas fa-chevron-down sidebar-arrow"></i>
+              </a>
+              <div class="sidebar-sub" aria-hidden="true">
+                <a href="#" class="sidebar-sub-item" data-section="cursos-apostila">
+                  <i class="fas fa-book-reader"></i>
+                  <span>Apostila de instrução</span>
+                </a>
+                <a href="#" class="sidebar-sub-item" data-section="cursos-ficha">
+                  <i class="fas fa-clipboard-check"></i>
+                  <span>Ficha de avaliação</span>
+                </a>
+                <a href="#" class="sidebar-sub-item" data-section="cursos-conclusao">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Conclusão da instrução</span>
+                </a>
+              </div>
+            </div>
+            <a href="#" class="sidebar-item" data-action="rank-semanal">
+              <i class="fas fa-trophy"></i>
+              <span>Rank Semanal</span>
+            </a>
+          </nav>
+        </aside>
+
+        <aside id="sidebar-gerenciador" class="sidebar sidebar-gerenciador hidden">
+          <nav class="sidebar-nav">
+            <a href="#" class="sidebar-item" data-gerenciador="militares">
+              <i class="fas fa-user-shield"></i>
+              <span>Militares</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+            <a href="#" class="sidebar-item" data-gerenciador="candidatos">
+              <i class="fas fa-user-plus"></i>
+              <span>Candidatos</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+            <a href="#" class="sidebar-item" data-gerenciador="patentes">
+              <i class="fas fa-medal"></i>
+              <span>Patentes</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+            <a href="#" class="sidebar-item" data-gerenciador="punicoes">
+              <i class="fas fa-ban"></i>
+              <span>Punições</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+            <a href="#" class="sidebar-item" data-gerenciador="registro">
+              <i class="fas fa-file-signature"></i>
+              <span>Registro Eletrônico</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+            <a href="#" class="sidebar-item" data-gerenciador="logs">
+              <i class="fas fa-list-alt"></i>
+              <span>Logs</span>
+              <i class="fas fa-chevron-down sidebar-arrow"></i>
+            </a>
+          </nav>
+        </aside>
+
+        <div class="painel-main">
+          <header class="painel-header">
+            <h1 class="painel-title">Bem-vindo ao Painel de Controle!</h1>
+            <div class="painel-header-right">
+              <div id="session-timer-wrap" class="session-timer-wrap hidden">
+                <i class="fas fa-clock"></i>
+                <span id="session-timer-text">Tempo de sessão: 00:00</span>
+              </div>
+              <div id="auth-area"></div>
+            </div>
+          </header>
+
+          <div class="painel-content">
+            <div id="section-inicial" class="painel-section section-inicial">
+              <div class="card militares-home-card">
+                <h3>Militares</h3>
+                <div id="home-militares-table-container" class="militares-table-container">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+              <div class="card mural-aviso-card">
+                <h3 class="mural-aviso-title"><i class="fas fa-bullhorn"></i> Mural de Avisos</h3>
+                <div class="mural-aviso-form">
+                  <img id="mural-aviso-avatar" class="mural-aviso-avatar" src="" alt="" />
+                  <input type="text" id="mural-aviso-input" placeholder="Escreva seu aviso oficial aqui..." maxlength="500" />
+                  <button type="button" id="mural-aviso-btn" class="btn-mural-enviar btn-mural-enviar-text">Enviar</button>
+                </div>
+                <div id="mural-avisos-list" class="mural-avisos-grid">
+                  <p class="muted">Carregando avisos...</p>
+                </div>
+              </div>
+              <div class="section-sistema-content" id="btn-gerenciador-wrap">
+                  <button type="button" id="btn-gerenciador" class="btn-gerenciador">Gerenciador</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="section-relatorios" class="painel-section hidden">
+              <div id="profile-card" class="profile-card">
+                <h3>Conta conectada</h3>
+                <div id="profile-info" class="profile-info"></div>
+              </div>
+              <div id="report-form-card" class="card report-form-card">
+                <h2>B.O (Boletim de Ocorrência)</h2>
+                <form id="report-form" class="form-bo">
+                  <div class="form-group">
+                    <label for="bo-natureza-search">1. NATUREZA DA OCORRÊNCIA</label>
+                    <div class="bo-natureza-wrap">
+                      <input type="text" id="bo-natureza-search" class="bo-natureza-search" placeholder="Pesquisar artigos cometidos..." autocomplete="off" />
+                      <input type="hidden" id="bo-natureza" name="natureza" />
+                      <div id="bo-natureza-dropdown" class="bo-natureza-dropdown hidden" role="listbox"></div>
+                      <div id="bo-natureza-selected" class="bo-natureza-selected"></div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>2. EQUIPE EMPREGADA</label>
+                    <div class="bo-equipe-grid">
+                      <div class="bo-equipe-item">
+                        <label for="bo-equipe-comandante-search">Patente QRA – Comandante de Equipe</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="comandante">
+                          <input type="text" id="bo-equipe-comandante-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="bo-equipe-comandante" name="equipe_comandante" />
+                          <div class="bo-equipe-dropdown hidden" id="bo-equipe-comandante-dropdown"></div>
+                          <div class="bo-equipe-selected" id="bo-equipe-comandante-selected"></div>
+                        </div>
+                      </div>
+                      <div class="bo-equipe-item">
+                        <label for="bo-equipe-motorista-search">Patente QRA – Motorista</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="motorista">
+                          <input type="text" id="bo-equipe-motorista-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="bo-equipe-motorista" name="equipe_motorista" />
+                          <div class="bo-equipe-dropdown hidden" id="bo-equipe-motorista-dropdown"></div>
+                          <div class="bo-equipe-selected" id="bo-equipe-motorista-selected"></div>
+                        </div>
+                      </div>
+                      <div class="bo-equipe-item">
+                        <label for="bo-equipe-patrulheiro1-search">Patente QRA – Patrulheiro</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="patrulheiro1">
+                          <input type="text" id="bo-equipe-patrulheiro1-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="bo-equipe-patrulheiro1" name="equipe_patrulheiro1" />
+                          <div class="bo-equipe-dropdown hidden" id="bo-equipe-patrulheiro1-dropdown"></div>
+                          <div class="bo-equipe-selected" id="bo-equipe-patrulheiro1-selected"></div>
+                        </div>
+                      </div>
+                      <div class="bo-equipe-item">
+                        <label for="bo-equipe-patrulheiro2-search">Patente QRA – Patrulheiro</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="patrulheiro2">
+                          <input type="text" id="bo-equipe-patrulheiro2-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="bo-equipe-patrulheiro2" name="equipe_patrulheiro2" />
+                          <div class="bo-equipe-dropdown hidden" id="bo-equipe-patrulheiro2-dropdown"></div>
+                          <div class="bo-equipe-selected" id="bo-equipe-patrulheiro2-selected"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="bo-prefixo-viatura">3. PREFIXO DA VIATURA</label>
+                    <input type="text" id="bo-prefixo-viatura" name="prefixo_viatura" placeholder="Ex.: VTR-01, QRA-12..." />
+                  </div>
+                  <div class="form-group">
+                    <label for="bo-historico">4. HISTÓRICO DA OCORRÊNCIA</label>
+                    <textarea id="bo-historico" name="historico" rows="6" placeholder="Descreva os fatos da ocorrência..." required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="bo-objetos">5. OBJETOS APREENDIDOS</label>
+                    <textarea id="bo-objetos" name="objetos_apreendidos" rows="3" placeholder="Liste os objetos apreendidos..."></textarea>
+                    <div class="bo-objetos-foto-wrap">
+                      <label for="bo-objetos-foto" class="bo-objetos-foto-label">
+                        <i class="fas fa-camera"></i> Adicionar foto
+                      </label>
+                      <input type="file" id="bo-objetos-foto" name="objetos_foto" accept="image/*" class="bo-objetos-foto-input">
+                      <span id="bo-objetos-foto-nome" class="bo-objetos-foto-nome"></span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>6. PARTES ENVOLVIDAS</label>
+                    <div class="bo-partes-campos">
+                      <div id="bo-partes-list" class="bo-partes-list">
+                        <div class="bo-parte-item" data-parte-index="0">
+                          <div class="bo-parte-row-duo">
+                            <div class="form-group bo-partes-field bo-partes-field-small">
+                              <label for="bo-partes-nome" class="bo-partes-label">Nome</label>
+                              <input type="text" id="bo-partes-nome" name="partes_nome" placeholder="Nome completo" />
+                            </div>
+                            <div class="form-group bo-partes-field bo-partes-field-small">
+                              <label for="bo-partes-passaporte" class="bo-partes-label">Passaporte</label>
+                              <input type="text" id="bo-partes-passaporte" name="partes_passaporte" placeholder="Número do passaporte" />
+                            </div>
+                          </div>
+                          <div class="form-group bo-partes-field bo-partes-situacao-wrap">
+                            <label for="bo-partes-situacao" class="bo-partes-label">Situação</label>
+                            <select id="bo-partes-situacao" name="partes_situacao">
+                              <option value="">Selecione...</option>
+                              <option value="Flagrado com os objetos">Flagrado com os objetos</option>
+                              <option value="Confessou">Confessou</option>
+                              <option value="Negou autoria">Negou autoria</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" class="btn-add-parte" id="btn-add-parte">
+                        <i class="fas fa-plus"></i> Adicionar mais
+                      </button>
+                    </div>
+                  </div>
+                  <p class="form-hint">Este B.O será registrado em <strong>Registros B.O</strong>.</p>
+                  <button type="submit" class="btn btn-primary" id="submit-btn">
+                    Enviar B.O
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div id="section-apreensoes" class="painel-section hidden">
+              <div class="card report-form-card">
+                <h2>Registro de Apreensão</h2>
+                <form id="apreensao-form" class="form-bo">
+                  <div class="form-group">
+                    <label>1. EQUIPE EMPREGADA</label>
+                    <div class="bo-equipe-grid">
+                      <div class="bo-equipe-item">
+                        <label for="apreensao-equipe-comandante-search">Patente QRA – Comandante de Equipe</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="comandante">
+                          <input type="text" id="apreensao-equipe-comandante-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="apreensao-equipe-comandante" name="equipe_comandante" />
+                          <div class="bo-equipe-dropdown hidden" id="apreensao-equipe-comandante-dropdown"></div>
+                          <div class="bo-equipe-selected" id="apreensao-equipe-comandante-selected"></div>
+                        </div>
+                      </div>
+                      <div class="bo-equipe-item">
+                        <label for="apreensao-equipe-motorista-search">Patente QRA – Motorista</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="motorista">
+                          <input type="text" id="apreensao-equipe-motorista-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="apreensao-equipe-motorista" name="equipe_motorista" />
+                          <div class="bo-equipe-dropdown hidden" id="apreensao-equipe-motorista-dropdown"></div>
+                          <div class="bo-equipe-selected" id="apreensao-equipe-motorista-selected"></div>
+                        </div>
+                      </div>
+                      <div class="bo-equipe-item">
+                        <label for="apreensao-equipe-patrulheiro1-search">Patente QRA – Patrulheiro</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="patrulheiro1">
+                          <input type="text" id="apreensao-equipe-patrulheiro1-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="apreensao-equipe-patrulheiro1" name="equipe_patrulheiro1" />
+                          <div class="bo-equipe-dropdown hidden" id="apreensao-equipe-patrulheiro1-dropdown"></div>
+                          <div class="bo-equipe-selected" id="apreensao-equipe-patrulheiro1-selected"></div>
+                        </div>
+                      </div>
+                      <div class="bo-equipe-item">
+                        <label for="apreensao-equipe-patrulheiro2-search">Patente QRA – Patrulheiro</label>
+                        <div class="bo-equipe-combobox-wrap" data-equipe-id="patrulheiro2">
+                          <input type="text" id="apreensao-equipe-patrulheiro2-search" class="bo-equipe-search" placeholder="Pesquisar militar..." autocomplete="off" />
+                          <input type="hidden" id="apreensao-equipe-patrulheiro2" name="equipe_patrulheiro2" />
+                          <div class="bo-equipe-dropdown hidden" id="apreensao-equipe-patrulheiro2-dropdown"></div>
+                          <div class="bo-equipe-selected" id="apreensao-equipe-patrulheiro2-selected"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="apreensao-prefixo-viatura">2. PREFIXO DA VIATURA</label>
+                    <input type="text" id="apreensao-prefixo-viatura" name="prefixo_viatura" placeholder="Ex.: VTR-01, QRA-12..." />
+                  </div>
+                  <div class="form-group">
+                    <label for="apreensao-objetos">3. OBJETOS APREENDIDOS</label>
+                    <textarea id="apreensao-objetos" name="objetos_apreendidos" rows="3" placeholder="Liste os objetos apreendidos..."></textarea>
+                    <div class="bo-objetos-foto-wrap">
+                      <label for="apreensao-objetos-foto" class="bo-objetos-foto-label">
+                        <i class="fas fa-camera"></i> Adicionar foto
+                      </label>
+                      <input type="file" id="apreensao-objetos-foto" name="objetos_foto" accept="image/*" class="bo-objetos-foto-input">
+                      <span id="apreensao-objetos-foto-nome" class="bo-objetos-foto-nome"></span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>4. PARTES ENVOLVIDAS</label>
+                    <div class="bo-partes-campos">
+                      <div id="apreensao-partes-list" class="bo-partes-list">
+                        <div class="bo-parte-item apreensao-parte-item" data-parte-index="0">
+                          <div class="bo-parte-row-duo">
+                            <div class="form-group bo-partes-field bo-partes-field-small">
+                              <label class="bo-partes-label">Nome</label>
+                              <input type="text" name="partes_nome" placeholder="Nome completo" />
+                            </div>
+                            <div class="form-group bo-partes-field bo-partes-field-small">
+                              <label class="bo-partes-label">Passaporte</label>
+                              <input type="text" name="partes_passaporte" placeholder="Número do passaporte" />
+                            </div>
+                          </div>
+                          <div class="form-group bo-partes-field bo-partes-situacao-wrap">
+                            <label class="bo-partes-label">Situação</label>
+                            <select name="partes_situacao">
+                              <option value="">Selecione...</option>
+                              <option value="Flagrado com os objetos">Flagrado com os objetos</option>
+                              <option value="Confessou">Confessou</option>
+                              <option value="Negou autoria">Negou autoria</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" class="btn-add-parte" id="btn-add-apreensao-parte">
+                        <i class="fas fa-plus"></i> Adicionar mais
+                      </button>
+                    </div>
+                  </div>
+                  <p class="form-hint">Este registro será salvo em <strong>Registros Apreensão</strong>.</p>
+                  <button type="submit" class="btn btn-primary" id="apreensao-submit-btn">
+                    Enviar Apreensão
+                  </button>
+                </form>
+              </div>
+            </div>
+            <div id="section-registros-bo" class="painel-section hidden">
+              <div class="card">
+                <h2>Registros B.O</h2>
+                <div id="registros-bo-list" class="registros-list"></div>
+              </div>
+            </div>
+            <div id="section-registros-apreensao" class="painel-section hidden">
+              <div class="card">
+                <h2>Registros Apreensão</h2>
+                <div id="registros-apreensao-list" class="registros-list"></div>
+              </div>
+            </div>
+            <div id="section-cursos-apostila" class="painel-section hidden">
+              <div class="card">
+                <div class="apostilas-header">
+                  <h2><i class="fas fa-book-reader"></i> Apostila de instrução</h2>
+                  <button type="button" id="btn-nova-apostila" class="btn btn-primary hidden">Nova apostila</button>
+                </div>
+                <div id="apostilas-list" class="apostilas-list">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+            </div>
+            <div id="section-cursos-ficha" class="painel-section hidden">
+              <div class="card">
+                <div class="fichas-header">
+                  <h2><i class="fas fa-clipboard-check"></i> Ficha de avaliação</h2>
+                  <button type="button" id="btn-nova-ficha" class="btn btn-primary hidden">Nova ficha</button>
+                </div>
+                <div id="fichas-list" class="apostilas-list">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+            </div>
+            <div id="section-cursos-conclusao" class="painel-section hidden">
+              <div class="card">
+                <h2><i class="fas fa-check-circle"></i> Conclusão da instrução</h2>
+                <p class="conclusao-desc muted">Resultados das fichas de avaliação.</p>
+                <div id="conclusao-fichas-container" class="conclusao-fichas-list"></div>
+              </div>
+            </div>
+            <div id="section-regulamento" class="painel-section hidden">
+              <div class="card">
+                <h2><i class="fas fa-book"></i> Regulamento interno</h2>
+                <p class="regulamento-desc muted">Documentos publicados pelo comando.</p>
+                <div class="apostilas-header" style="margin-bottom:1rem">
+                  <button type="button" id="btn-novo-regulamento" class="btn btn-primary hidden"><i class="fas fa-plus"></i> Novo documento</button>
+                </div>
+                <div id="regulamentos-list" class="apostilas-list">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="painel-gerenciador" class="painel-gerenciador hidden">
+            <div class="gerenciador-header">
+              <button type="button" id="btn-voltar-gerenciador" class="btn-voltar">
+                <i class="fas fa-arrow-left"></i> Voltar
+              </button>
+              <h1 class="gerenciador-title">Gerenciador</h1>
+            </div>
+            <div class="gerenciador-content">
+              <div id="section-gerenciador-militares" class="gerenciador-section hidden">
+                <h2>Militares</h2>
+                <div id="militares-table-container" class="militares-table-container">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+              <div id="section-gerenciador-candidatos" class="gerenciador-section">
+                <div id="section-cadastros-pendentes" class="painel-section cadastros-pendentes">
+                  <h2>Cadastros pendentes</h2>
+                  <div id="pending-users-list" class="pending-users-list"></div>
+                </div>
+              </div>
+              <div id="section-gerenciador-patentes" class="gerenciador-section hidden">
+                <h2>Patentes</h2>
+                <p class="patentes-desc">Gerencie as patentes e organize a hierarquia. A ordem da lista define a hierarquia (maior no topo).</p>
+                <div class="patentes-form">
+                  <input type="text" id="patente-nome-nova" placeholder="Nome da patente (ex: Capitão)" />
+                  <button type="button" id="btn-add-patente" class="btn btn-primary">Criar patente</button>
+                </div>
+                <p class="patentes-aviso-cargo" id="patentes-aviso-cargo"></p>
+                <div id="patentes-list" class="patentes-list">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+              <div id="section-gerenciador-registro" class="gerenciador-section hidden">
+                <h2>Registro Eletrônico</h2>
+                <p class="registro-desc">Tempo ativo de cada militar no painel (desde o login até sair ou fechar o navegador).</p>
+                <div id="registro-eletronico-container" class="registro-eletronico-container">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+              <div id="section-gerenciador-logs" class="gerenciador-section hidden">
+                <h2>Logs</h2>
+                <p class="logs-desc">Registro de todas as ações realizadas no painel. Ordenado do mais recente para o mais antigo.</p>
+                <div class="logs-filters">
+                  <div class="logs-filter-group">
+                    <label for="logs-filter-action">Filtrar por ação</label>
+                    <select id="logs-filter-action" class="logs-filter-select">
+                      <option value="">Todas as ações</option>
+                      <option value="cadastro_aprovado">Candidato aceito</option>
+                      <option value="militar_exonerado">Exonerado</option>
+                      <option value="patente_militar_alterada">Promoção / Rebaixamento</option>
+                      <option value="patente_criada">Patente criada</option>
+                      <option value="patentes_reordenadas">Ordem das patentes</option>
+                      <option value="patente_renomeada">Patente renomeada</option>
+                      <option value="patente_removida">Patente removida</option>
+                      <option value="patente_acoes_autorizadas">Autorização de ações (patente)</option>
+                      <option value="punicao_aplicada">Advertência aplicada</option>
+                      <option value="punicao_removida">Advertência removida</option>
+                      <option value="modelo_punicao_criado">Modelo de punição criado</option>
+                      <option value="modelo_punicao_removido">Modelo de punição removido</option>
+                      <option value="grupo_criado">Canal adicionado</option>
+                      <option value="permissao_concedida">Permissão concedida</option>
+                    </select>
+                  </div>
+                  <div class="logs-filter-group">
+                    <label for="logs-search">Pesquisar</label>
+                    <input type="text" id="logs-search" class="logs-filter-search" placeholder="Nome, matrícula, detalhes...">
+                  </div>
+                </div>
+                <div id="logs-list-container" class="logs-list-container">
+                  <p class="muted">Carregando...</p>
+                </div>
+              </div>
+              <div id="section-gerenciador-punicoes" class="gerenciador-section hidden">
+                <h2>Punições</h2>
+                <div class="punicoes-modelos">
+                  <h3>Modelos de punições</h3>
+                  <div class="punicoes-modelos-form">
+                    <input type="text" id="modelo-punicao-nome" placeholder="Ex: Advertência verbal, Suspensão 3 dias...">
+                    <button type="button" id="btn-add-modelo-punicao" class="btn btn-primary">Adicionar modelo</button>
+                  </div>
+                  <div id="modelos-punicoes-list" class="modelos-punicoes-list">
+                    <p class="muted">Carregando...</p>
+                  </div>
+                </div>
+                <div class="punicoes-aplicadas">
+                  <h3>Punições aplicadas</h3>
+                  <div class="punicoes-search">
+                    <input type="text" id="punicoes-search-militar" placeholder="Pesquisar militar (nome ou matrícula)...">
+                  </div>
+                  <div id="punicoes-aplicadas-list" class="punicoes-aplicadas-list">
+                    <p class="muted">Carregando...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <div id="modal-exonerar" class="modal modal-exonerar hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-exonerar')">
+    <div class="modal-content modal-exonerar-content" onclick="event.stopPropagation()">
+      <h2>Exoneração de Militar</h2>
+      <p class="modal-exonerar-subtitle">Preencha o motivo e anexe uma foto. Estes dados serão exibidos caso o militar tente realizar novo cadastro.</p>
+      <form id="form-exonerar" class="form-exonerar">
+        <input type="hidden" id="exonerar-user-id" name="userId">
+        <div class="form-group">
+          <label for="exonerar-motivo">MOTIVO DA EXONERAÇÃO *</label>
+          <textarea id="exonerar-motivo" name="motivo" rows="4" required placeholder="Descreva o motivo da exoneração..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="exonerar-foto">FOTO COMPROBATÓRIA *</label>
+          <input type="file" id="exonerar-foto" name="foto" accept="image/*" required>
+        </div>
+        <div class="modal-exonerar-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-exonerar')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-exonerar-confirm">Confirmar exoneração</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-advertencia" class="modal modal-advertencia hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-advertencia')">
+    <div class="modal-content modal-advertencia-content" onclick="event.stopPropagation()">
+      <h2>Aplicar Advertência</h2>
+      <p class="modal-advertencia-subtitle">Registre a punição aplicada ao militar.</p>
+      <form id="form-advertencia" class="form-advertencia">
+        <input type="hidden" id="advertencia-user-id" name="userId">
+        <div class="form-group">
+          <label for="advertencia-modelo">MODELO DE PUNIÇÃO *</label>
+          <select id="advertencia-modelo" name="modelo" required>
+            <option value="">Selecione...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="advertencia-motivo">MOTIVO (opcional)</label>
+          <textarea id="advertencia-motivo" name="motivo" rows="3" placeholder="Descreva o motivo, se houver..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="advertencia-foto">PRINT / FOTO (opcional)</label>
+          <input type="file" id="advertencia-foto" name="foto" accept="image/*">
+        </div>
+        <div class="modal-advertencia-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-advertencia')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-advertencia-confirm">Registrar punição</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-atividade" class="modal modal-atividade hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-atividade')">
+    <div class="modal-content modal-atividade-content" onclick="event.stopPropagation()">
+      <h2>Atividade do Militar</h2>
+      <div id="modal-atividade-body"></div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-atividade')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-cursos-tags" class="modal modal-advertencia hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-cursos-tags')">
+    <div class="modal-content modal-advertencia-content" onclick="event.stopPropagation()">
+      <h2>Editar Cursos Executados</h2>
+      <p class="modal-advertencia-subtitle">Informe as tags de cursos executados (uma por linha ou separadas por vírgula).</p>
+      <form id="form-cursos-tags" class="form-advertencia">
+        <input type="hidden" id="cursos-tags-user-id" />
+        <div class="form-group">
+          <label for="cursos-tags-input">Tags (cursos)</label>
+          <textarea id="cursos-tags-input" rows="4" placeholder="Ex: Apreensão Veicular&#10;Apreensão de licença&#10;Rank Semanal"></textarea>
+        </div>
+        <div class="modal-advertencia-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-cursos-tags')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-print" class="modal modal-print hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-print')">
+    <div class="modal-content modal-print-content" onclick="event.stopPropagation()">
+      <h2>Print / Comprovante</h2>
+      <div id="modal-print-body"></div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-print')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-autorizar-acoes" class="modal modal-autorizar-acoes hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-autorizar-acoes')">
+    <div class="modal-content modal-autorizar-acoes-content" onclick="event.stopPropagation()">
+      <h2 id="modal-autorizar-title">Autorizar ações</h2>
+      <p class="modal-autorizar-desc">Apenas o cargo mais alto pode definir as ações permitidas para cada patente. Marque o que esta patente poderá fazer.</p>
+      <form id="form-autorizar-acoes" class="form-autorizar-acoes">
+        <input type="hidden" id="auth-patente-id" name="patente_id">
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-gerenciamento" name="gerenciamento"> Gerenciamento
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-aceitar-candidato" name="aceitar_candidato"> Aceitar candidato
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-promocao" name="promocao"> Promoção
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-rebaixamento" name="rebaixamento"> Rebaixamento
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-advertencia" name="advertencia"> Advertência
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-exoneracao" name="exoneracao"> Exoneração
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-enviar-aviso" name="enviar_aviso"> Enviar aviso no mural
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-ver-painel-militares" name="ver_painel_militares"> Ver painel militares na página inicial
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-preencher-bo-apreensoes" name="preencher_bo_apreensoes"> Preencher B.O, Apreensões e Apreensões Veiculares
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-ver-menu-penal" name="ver_menu_penal"> Ver menu Penal
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-ver-menu-registros" name="ver_menu_registros"> Ver menu Registros
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-diretor-instrucao" name="diretor_instrucao"> Diretor de Instrução (criar/editar/excluir apostilas)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="auth-instrutor" name="instrutor"> Instrutor (ler apostilas e definir quem pode ler)
+        </label>
+        <div class="modal-autorizar-acoes-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-autorizar-acoes')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-rank-semanal" class="modal modal-rank-semanal hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-rank-semanal')">
+    <div class="modal-content modal-rank-semanal-content" onclick="event.stopPropagation()">
+      <h2><i class="fas fa-trophy"></i> Rank Semanal</h2>
+      <p class="modal-rank-semanal-subtitle">Top 3 da última semana</p>
+      <div class="modal-rank-semanal-grid">
+        <div class="modal-rank-card">
+          <h3><i class="fas fa-gavel"></i> Top 3 Prisões</h3>
+          <div id="rank-prisoes-list" class="rank-list"><p class="muted">Carregando...</p></div>
+        </div>
+        <div class="modal-rank-card">
+          <h3><i class="fas fa-clock"></i> Top 3 Tempo</h3>
+          <div id="rank-tempo-list" class="rank-list"><p class="muted">Carregando...</p></div>
+        </div>
+        <div class="modal-rank-card">
+          <h3><i class="fas fa-box-open"></i> Top 3 Apreensões</h3>
+          <div id="rank-apreensoes-list" class="rank-list"><p class="muted">Carregando...</p></div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-rank-semanal')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-apostila" class="modal modal-apostila hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-apostila')">
+    <div class="modal-content modal-apostila-content" onclick="event.stopPropagation()">
+      <h2 id="modal-apostila-title">Nova apostila</h2>
+      <form id="form-apostila">
+        <input type="hidden" id="apostila-edit-id" value="" />
+        <div class="form-group">
+          <label for="apostila-titulo">Título</label>
+          <input type="text" id="apostila-titulo" required placeholder="Título da apostila" />
+        </div>
+        <div class="form-group">
+          <label for="apostila-conteudo-editor">Conteúdo</label>
+          <div class="apostila-editor-wrap">
+            <div class="apostila-toolbar" role="toolbar">
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Negrito" data-cmd="bold"><i class="fas fa-bold"></i></button>
+                <button type="button" class="toolbar-btn" title="Itálico" data-cmd="italic"><i class="fas fa-italic"></i></button>
+                <button type="button" class="toolbar-btn" title="Sublinhado" data-cmd="underline"><i class="fas fa-underline"></i></button>
+                <button type="button" class="toolbar-btn" title="Tachado" data-cmd="strikeThrough"><i class="fas fa-strikethrough"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Subscrito" data-cmd="subscript"><i class="fas fa-subscript"></i></button>
+                <button type="button" class="toolbar-btn" title="Sobrescrito" data-cmd="superscript"><i class="fas fa-superscript"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <select class="toolbar-select" id="apostila-font-size" title="Tamanho da fonte">
+                  <option value="1">Muito pequeno</option>
+                  <option value="2">Pequeno</option>
+                  <option value="3">Normal</option>
+                  <option value="4">Médio</option>
+                  <option value="5">Grande</option>
+                  <option value="6">Muito grande</option>
+                  <option value="7">Máximo</option>
+                </select>
+                <button type="button" class="toolbar-btn" title="Cor da fonte" id="apostila-font-color"><i class="fas fa-font" style="color: var(--accent);"></i></button>
+                <input type="color" id="apostila-font-color-picker" class="toolbar-color-picker hidden" value="#dc2626" />
+                <button type="button" class="toolbar-btn" title="Destacar" id="apostila-highlight"><i class="fas fa-highlighter"></i></button>
+                <input type="color" id="apostila-highlight-picker" class="toolbar-color-picker hidden" value="#fef08a" />
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Lista com marcadores" data-cmd="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+                <button type="button" class="toolbar-btn" title="Lista numerada" data-cmd="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Alinhar à esquerda" data-cmd="justifyLeft"><i class="fas fa-align-left"></i></button>
+                <button type="button" class="toolbar-btn" title="Centralizar" data-cmd="justifyCenter"><i class="fas fa-align-center"></i></button>
+                <button type="button" class="toolbar-btn" title="Alinhar à direita" data-cmd="justifyRight"><i class="fas fa-align-right"></i></button>
+                <button type="button" class="toolbar-btn" title="Justificar" data-cmd="justifyFull"><i class="fas fa-align-justify"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Diminuir recuo" data-cmd="outdent"><i class="fas fa-outdent"></i></button>
+                <button type="button" class="toolbar-btn" title="Aumentar recuo" data-cmd="indent"><i class="fas fa-indent"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" id="apostila-btn-inserir-imagem" title="Inserir imagem"><i class="fas fa-image"></i></button>
+              </span>
+            </div>
+            <div id="apostila-conteudo-editor" class="apostila-conteudo-editor" contenteditable="true" data-placeholder="Conteúdo da apostila..."></div>
+          </div>
+          <input type="hidden" id="apostila-conteudo" name="conteudo" />
+        </div>
+        <div class="modal-apostila-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-apostila')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-apostila-imagem" class="modal modal-apostila-imagem hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-apostila-imagem')">
+    <div class="modal-content modal-apostila-imagem-content" onclick="event.stopPropagation()">
+      <h2 id="modal-apostila-imagem-title">Inserir imagem</h2>
+      <div class="form-group">
+        <label for="apostila-imagem-url">URL da imagem</label>
+        <input type="text" id="apostila-imagem-url" placeholder="https://... ou cole um link de imagem" />
+      </div>
+      <div class="form-group">
+        <label>Ou escolha um arquivo do seu computador</label>
+        <input type="file" id="apostila-imagem-file" accept="image/*" class="apostila-imagem-file-input" />
+        <span id="apostila-imagem-file-name" class="apostila-imagem-file-name muted"></span>
+      </div>
+      <div class="form-group apostila-imagem-opcoes">
+        <label for="apostila-imagem-largura">Largura (px ou %)</label>
+        <input type="text" id="apostila-imagem-largura" placeholder="ex: 400 ou 50%" />
+      </div>
+      <div class="form-group">
+        <label>Posição</label>
+        <div class="apostila-imagem-posicoes">
+          <label class="radio-label"><input type="radio" name="apostila-imagem-pos" value="left" /> Esquerda</label>
+          <label class="radio-label"><input type="radio" name="apostila-imagem-pos" value="center" checked /> Centro</label>
+          <label class="radio-label"><input type="radio" name="apostila-imagem-pos" value="right" /> Direita</label>
+        </div>
+      </div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-apostila-imagem')">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="apostila-imagem-btn-ok">Inserir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-apostila-ver" class="modal modal-apostila-ver hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-apostila-ver')">
+    <div class="modal-content modal-apostila-ver-content" onclick="event.stopPropagation()">
+      <h2 id="modal-apostila-ver-title"></h2>
+      <div id="modal-apostila-ver-conteudo" class="apostila-conteudo-body"></div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-apostila-ver')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-regulamento" class="modal modal-apostila hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-regulamento')">
+    <div class="modal-content modal-apostila-content" onclick="event.stopPropagation()">
+      <h2 id="modal-regulamento-title">Novo documento</h2>
+      <form id="form-regulamento">
+        <input type="hidden" id="regulamento-edit-id" value="" />
+        <div class="form-group">
+          <label for="regulamento-titulo">Título</label>
+          <input type="text" id="regulamento-titulo" required placeholder="Título do documento" />
+        </div>
+        <div class="form-group">
+          <label for="regulamento-conteudo-editor">Conteúdo</label>
+          <div class="apostila-editor-wrap">
+            <div class="apostila-toolbar regulamento-toolbar" role="toolbar">
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Negrito" data-cmd="bold"><i class="fas fa-bold"></i></button>
+                <button type="button" class="toolbar-btn" title="Itálico" data-cmd="italic"><i class="fas fa-italic"></i></button>
+                <button type="button" class="toolbar-btn" title="Sublinhado" data-cmd="underline"><i class="fas fa-underline"></i></button>
+                <button type="button" class="toolbar-btn" title="Tachado" data-cmd="strikeThrough"><i class="fas fa-strikethrough"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Subscrito" data-cmd="subscript"><i class="fas fa-subscript"></i></button>
+                <button type="button" class="toolbar-btn" title="Sobrescrito" data-cmd="superscript"><i class="fas fa-superscript"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <select class="toolbar-select" id="regulamento-font-size" title="Tamanho da fonte">
+                  <option value="1">Muito pequeno</option>
+                  <option value="2">Pequeno</option>
+                  <option value="3">Normal</option>
+                  <option value="4">Médio</option>
+                  <option value="5">Grande</option>
+                  <option value="6">Muito grande</option>
+                  <option value="7">Máximo</option>
+                </select>
+                <button type="button" class="toolbar-btn regulamento-font-color" title="Cor da fonte"><i class="fas fa-font" style="color: var(--accent);"></i></button>
+                <input type="color" id="regulamento-font-color-picker" class="toolbar-color-picker hidden" value="#dc2626" />
+                <button type="button" class="toolbar-btn regulamento-highlight" title="Destacar"><i class="fas fa-highlighter"></i></button>
+                <input type="color" id="regulamento-highlight-picker" class="toolbar-color-picker hidden" value="#fef08a" />
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Lista com marcadores" data-cmd="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+                <button type="button" class="toolbar-btn" title="Lista numerada" data-cmd="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Alinhar à esquerda" data-cmd="justifyLeft"><i class="fas fa-align-left"></i></button>
+                <button type="button" class="toolbar-btn" title="Centralizar" data-cmd="justifyCenter"><i class="fas fa-align-center"></i></button>
+                <button type="button" class="toolbar-btn" title="Alinhar à direita" data-cmd="justifyRight"><i class="fas fa-align-right"></i></button>
+                <button type="button" class="toolbar-btn" title="Justificar" data-cmd="justifyFull"><i class="fas fa-align-justify"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn" title="Diminuir recuo" data-cmd="outdent"><i class="fas fa-outdent"></i></button>
+                <button type="button" class="toolbar-btn" title="Aumentar recuo" data-cmd="indent"><i class="fas fa-indent"></i></button>
+              </span>
+              <span class="toolbar-sep"></span>
+              <span class="toolbar-group">
+                <button type="button" class="toolbar-btn regulamento-btn-inserir-imagem" title="Inserir imagem"><i class="fas fa-image"></i></button>
+              </span>
+            </div>
+            <div id="regulamento-conteudo-editor" class="apostila-conteudo-editor" contenteditable="true" data-placeholder="Conteúdo do documento..."></div>
+          </div>
+          <input type="hidden" id="regulamento-conteudo" name="conteudo" />
+        </div>
+        <div class="modal-apostila-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-regulamento')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Publicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-regulamento-ver" class="modal modal-apostila-ver hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-regulamento-ver')">
+    <div class="modal-content modal-apostila-ver-content" onclick="event.stopPropagation()">
+      <h2 id="modal-regulamento-ver-title"></h2>
+      <div id="modal-regulamento-ver-conteudo" class="apostila-conteudo-body"></div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-regulamento-ver')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-apostila-permissoes" class="modal modal-apostila-permissoes hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-apostila-permissoes')">
+    <div class="modal-content modal-apostila-permissoes-content" onclick="event.stopPropagation()">
+      <h2><i class="fas fa-key"></i> Quem pode ler esta apostila</h2>
+      <p class="muted modal-apostila-perm-subtitle">Marque as patentes que podem visualizar a apostila.</p>
+      <div id="apostila-permissoes-list" class="apostila-permissoes-list"></div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-apostila-permissoes')">Fechar</button>
+        <button type="button" id="btn-salvar-apostila-permissoes" class="btn btn-primary">Salvar permissões</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ficha" class="modal modal-ficha hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha')">
+    <div class="modal-content modal-ficha-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-title">Nova ficha</h2>
+      <form id="form-ficha">
+        <input type="hidden" id="ficha-edit-id" value="" />
+        <div class="form-group">
+          <label for="ficha-titulo">Título</label>
+          <input type="text" id="ficha-titulo" required placeholder="Título da ficha" />
+        </div>
+        <div class="form-group">
+          <label for="ficha-tags">Tags (aparecem em Cursos Executados na página inicial)</label>
+          <input type="text" id="ficha-tags" placeholder="Ex: Apreensão Veicular, Apreensão de licença, Rank Semanal (separadas por vírgula)" />
+        </div>
+        <div class="form-group">
+          <label>Perguntas</label>
+          <p class="muted ficha-perguntas-hint">Adicione perguntas. Use &quot;Texto apenas&quot; para enunciado sem resposta; &quot;Discursiva&quot; para pergunta que o militar deve responder por escrito.</p>
+          <div id="ficha-perguntas-toolbar" class="apostila-toolbar apostila-toolbar-compact" role="toolbar">
+            <span class="toolbar-group">
+              <button type="button" class="toolbar-btn" title="Negrito" data-cmd="bold"><i class="fas fa-bold"></i></button>
+              <button type="button" class="toolbar-btn" title="Itálico" data-cmd="italic"><i class="fas fa-italic"></i></button>
+              <button type="button" class="toolbar-btn" title="Lista" data-cmd="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+            </span>
+          </div>
+          <div id="ficha-perguntas-list" class="ficha-perguntas-list"></div>
+          <button type="button" id="btn-ficha-adicionar-pergunta" class="btn btn-secondary"><i class="fas fa-plus"></i> Adicionar pergunta</button>
+        </div>
+        <div class="modal-apostila-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-ficha-imagem" class="modal modal-apostila-imagem hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-imagem')">
+    <div class="modal-content modal-apostila-imagem-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-imagem-title">Inserir imagem</h2>
+      <div class="form-group">
+        <label for="ficha-imagem-url">URL da imagem</label>
+        <input type="text" id="ficha-imagem-url" placeholder="https://... ou cole um link de imagem" />
+      </div>
+      <div class="form-group">
+        <label>Ou escolha um arquivo do seu computador</label>
+        <input type="file" id="ficha-imagem-file" accept="image/*" class="apostila-imagem-file-input" />
+        <span id="ficha-imagem-file-name" class="apostila-imagem-file-name muted"></span>
+      </div>
+      <div class="form-group apostila-imagem-opcoes">
+        <label for="ficha-imagem-largura">Largura (px ou %)</label>
+        <input type="text" id="ficha-imagem-largura" placeholder="ex: 400 ou 50%" />
+      </div>
+      <div class="form-group">
+        <label>Posição</label>
+        <div class="apostila-imagem-posicoes">
+          <label class="radio-label"><input type="radio" name="ficha-imagem-pos" value="left" /> Esquerda</label>
+          <label class="radio-label"><input type="radio" name="ficha-imagem-pos" value="center" checked /> Centro</label>
+          <label class="radio-label"><input type="radio" name="ficha-imagem-pos" value="right" /> Direita</label>
+        </div>
+      </div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-imagem')">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="ficha-imagem-btn-ok">Inserir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ficha-ver" class="modal modal-ficha-ver hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-ver')">
+    <div class="modal-content modal-ficha-ver-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-ver-title"></h2>
+      <div id="modal-ficha-ver-conteudo" class="apostila-conteudo-body"></div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-ver')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-ficha-permissoes" class="modal modal-ficha-permissoes hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-permissoes')">
+    <div class="modal-content modal-ficha-permissoes-content" onclick="event.stopPropagation()">
+      <h2><i class="fas fa-key"></i> Quem pode ler e responder</h2>
+      <p class="muted modal-ficha-perm-subtitle">Marque as patentes que podem <strong>ler</strong> a ficha. Entre elas, marque também as que podem <strong>responder</strong>.</p>
+      <div id="ficha-permissoes-list" class="ficha-permissoes-list"></div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-permissoes')">Fechar</button>
+        <button type="button" id="btn-salvar-ficha-permissoes" class="btn btn-primary">Salvar permissões</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ficha-preencher" class="modal modal-ficha-preencher hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-preencher')">
+    <div class="modal-content modal-ficha-preencher-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-preencher-title">Preencher questionário</h2>
+      <div id="modal-ficha-preencher-body"></div>
+      <div id="modal-ficha-preencher-toolbar-wrap" class="apostila-editor-wrap hidden">
+        <div id="ficha-resposta-toolbar" class="apostila-toolbar" role="toolbar">
+          <span class="toolbar-group">
+            <button type="button" class="toolbar-btn" title="Negrito" data-cmd="bold"><i class="fas fa-bold"></i></button>
+            <button type="button" class="toolbar-btn" title="Itálico" data-cmd="italic"><i class="fas fa-italic"></i></button>
+            <button type="button" class="toolbar-btn" title="Sublinhado" data-cmd="underline"><i class="fas fa-underline"></i></button>
+          </span>
+          <span class="toolbar-sep"></span>
+          <span class="toolbar-group">
+            <button type="button" class="toolbar-btn" title="Lista com marcadores" data-cmd="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+            <button type="button" class="toolbar-btn" title="Lista numerada" data-cmd="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+          </span>
+        </div>
+      </div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-preencher')">Cancelar</button>
+        <button type="button" id="btn-ficha-enviar-resposta" class="btn btn-primary">Enviar resposta</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ficha-minha-resposta" class="modal modal-ficha-ver hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-minha-resposta')">
+    <div class="modal-content modal-ficha-ver-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-minha-resposta-title"></h2>
+      <p id="modal-ficha-minha-resposta-status" class="ficha-minha-resposta-status"></p>
+      <div id="modal-ficha-minha-resposta-conteudo" class="apostila-conteudo-body"></div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-minha-resposta')">Fechar</button>
+    </div>
+  </div>
+
+  <div id="modal-ficha-respostas" class="modal modal-ficha-respostas hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-respostas')">
+    <div class="modal-content modal-ficha-respostas-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-respostas-title"><i class="fas fa-list-check"></i> Respostas da ficha</h2>
+      <div id="ficha-respostas-list" class="ficha-respostas-list"></div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-respostas')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ficha-ver-resposta" class="modal modal-ficha-ver hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-ficha-ver-resposta')">
+    <div class="modal-content modal-ficha-ver-content" onclick="event.stopPropagation()">
+      <h2 id="modal-ficha-ver-resposta-title">Resposta do militar</h2>
+      <p id="modal-ficha-ver-resposta-militar" class="muted"></p>
+      <div id="modal-ficha-ver-resposta-conteudo" class="apostila-conteudo-body"></div>
+      <div class="modal-apostila-actions">
+        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-ficha-ver-resposta')">Voltar</button>
+        <button type="button" id="btn-ficha-reprovar-resposta" class="btn btn-secondary btn-danger">Reprovar</button>
+        <button type="button" id="btn-ficha-aprovar-resposta" class="btn btn-primary">Aprovar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-comentarios-aviso" class="modal modal-comentarios-aviso hidden" aria-modal="true" role="dialog" onclick="fecharModal('modal-comentarios-aviso')">
+    <div class="modal-content modal-comentarios-aviso-content" onclick="event.stopPropagation()">
+      <h2>Comentários</h2>
+      <div id="modal-comentarios-list" class="modal-comentarios-list"></div>
+      <div class="modal-comentarios-form">
+        <textarea id="modal-comentario-input" placeholder="Escreva seu comentário..." rows="3" maxlength="500"></textarea>
+        <button type="button" id="modal-comentario-btn" class="btn btn-primary">Enviar</button>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-comentarios-aviso')">Fechar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
